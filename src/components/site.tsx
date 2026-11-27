@@ -8,11 +8,13 @@ export function CountrySelect({
   defaultValue = "IE",
   required = false,
   className,
+  anyCountry = false,
 }: {
   name: string;
   defaultValue?: string;
   required?: boolean;
   className?: string;
+  anyCountry?: boolean;
 }) {
   return (
     <select
@@ -21,6 +23,7 @@ export function CountrySelect({
       defaultValue={defaultValue}
       required={required}
     >
+      {anyCountry && <option value="">Any country</option>}
       {COUNTRIES.map((country) => (
         <option value={country.code} key={country.code}>
           {country.flag} {country.name}
@@ -39,9 +42,9 @@ async function HeaderContents() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="SpareKilo home">
+        <Link className="brand" href="/" aria-label="Share My Bag home">
           <span className="brand-mark">✦</span>
-          <span>spare<em>kilo</em></span>
+          <span>share <em>my bag</em></span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
           <Link href="/trips">Find a trip</Link>
@@ -59,7 +62,7 @@ async function HeaderContents() {
             <>
               <Link href="/login">Log in</Link>
               <Link className="button button-primary button-small" href="/signup">
-                Join SpareKilo
+                Join Share My Bag
               </Link>
             </>
           )}
@@ -75,7 +78,7 @@ export function SiteFooter() {
       <div className="container footer-inner">
         <Link className="brand" href="/">
           <span className="brand-mark">✦</span>
-          <span>spare<em>kilo</em></span>
+          <span>share <em>my bag</em></span>
         </Link>
         <div className="footer-links">
           <Link href="/trips">Browse trips</Link>

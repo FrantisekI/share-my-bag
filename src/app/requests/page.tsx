@@ -27,8 +27,8 @@ export default async function RequestsPage({ searchParams }: { searchParams: Sea
       </div>
       <form action="/requests" className="filter-panel">
         <div className="filter-grid">
-          <label className="filter-field">Item is from<CountrySelect name="itemCountry" defaultValue={itemCountry ?? "GB"} /></label>
-          <label className="filter-field">Deliver to<CountrySelect name="deliverCountry" defaultValue={deliverCountry ?? "IE"} /></label>
+          <label className="filter-field">Item is from<CountrySelect name="itemCountry" defaultValue={itemCountry ?? ""} anyCountry /></label>
+          <label className="filter-field">Deliver to<CountrySelect name="deliverCountry" defaultValue={deliverCountry ?? ""} anyCountry /></label>
           <div className="filter-field" style={{ justifyContent: "end" }}><button className="button button-dark button-small" type="submit">Find requests <span>↗</span></button></div>
           <div className="filter-field" style={{ justifyContent: "end" }}><Link className="text-link" href="/requests">Clear filters</Link></div>
         </div>

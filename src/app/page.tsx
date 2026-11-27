@@ -24,7 +24,7 @@ export default function Home() {
             <div className="art-route">DUB <span>··········→</span> WORLD</div>
             <div className="suitcase">
               <div className="suitcase-handle" />
-              <div className="suitcase-label"><span>SPARE</span><strong>✦</strong><span>KILO</span></div>
+              <div className="suitcase-label"><span>SHARE</span><strong>✦</strong><span>MY BAG</span></div>
               <div className="suitcase-sticker sticker-one">bonjour!</div>
               <div className="suitcase-sticker sticker-two">♡</div>
               <div className="suitcase-sticker sticker-three">AIR<br />MAIL</div>
@@ -77,7 +77,7 @@ export default function Home() {
       <section className="section steps-section">
         <div className="container">
           <div className="section-heading section-heading-row">
-            <div><span className="eyebrow">A little goes a long way</span><h2>How SpareKilo works</h2></div>
+            <div><span className="eyebrow">A little goes a long way</span><h2>How Share My Bag works</h2></div>
             <p>Real people, a bit of extra space, and the things that make you feel at home.</p>
           </div>
           <div className="steps-grid">
@@ -92,7 +92,7 @@ export default function Home() {
       <section className="trust-section">
         <div className="container trust-grid">
           <div><span className="eyebrow">Travel thoughtfully</span><h2>Good journeys<br />start with <em>good care.</em></h2></div>
-          <div className="trust-copy"><p>Every SpareKilo trip is a real person, sharing a little room in their luggage. Keep things clear, kind and safe — and make sure anything you carry follows customs and airline rules.</p><Link className="button button-light" href="/how-it-works">Our safety promise <span>↗</span></Link></div>
+          <div className="trust-copy"><p>Every Share My Bag trip is a real person, sharing a little room in their luggage. Keep things clear, kind and safe — and make sure anything you carry follows customs and airline rules.</p><Link className="button button-light" href="/how-it-works">Our safety promise <span>↗</span></Link></div>
         </div>
       </section>
     </main>

@@ -88,7 +88,7 @@ export default async function BookingDetailPage({ params }: { params: { id: stri
           </div>
           <MessageForm bookingId={booking.id} />
           <div className="divider" />
-          <div className="alert-note">Only agree to carry items you have personally checked. Keep messages on SpareKilo so both sides can refer back to the plan.</div>
+          <div className="alert-note">Only agree to carry items you have personally checked. Keep messages on Share My Bag so both sides can refer back to the plan.</div>
         </aside>
       </div>
     </div></main>

@@ -18,7 +18,7 @@ export default async function LoginPage({
         <label className="form-label">Email address<input className="field-input" type="email" name="email" autoComplete="email" required /></label>
         <label className="form-label">Password<input className="field-input" type="password" name="password" autoComplete="current-password" required /></label>
       </ApiForm>
-      <div className="auth-switch">New to SpareKilo? <Link href="/signup">Create an account</Link></div>
+      <div className="auth-switch">New to Share My Bag? <Link href="/signup">Create an account</Link></div>
     </section></main>
   );
 }

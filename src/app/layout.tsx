@@ -15,8 +15,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "SpareKilo — Home is closer than you think",
-  description: "Find a little piece of home with SpareKilo, a luggage-space marketplace for Ireland.",
+  title: "Share My Bag — Home is closer than you think",
+  description: "Find a little piece of home with Share My Bag, a luggage-space marketplace for Ireland.",
 };
 
 export default function RootLayout({

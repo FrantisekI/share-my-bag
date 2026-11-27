@@ -50,8 +50,8 @@ export default async function TripsPage({ searchParams }: { searchParams: Search
         </div>
         <form action="/trips" className="filter-panel">
           <div className="filter-grid">
-            <label className="filter-field">Flying from<CountrySelect name="from" defaultValue={from ?? "CN"} /></label>
-            <label className="filter-field">Arriving in<CountrySelect name="to" defaultValue={to ?? "IE"} /></label>
+            <label className="filter-field">Flying from<CountrySelect name="from" defaultValue={from ?? ""} anyCountry /></label>
+            <label className="filter-field">Arriving in<CountrySelect name="to" defaultValue={to ?? ""} anyCountry /></label>
             <label className="filter-field">Departure after<input className="field-input" type="date" name="departureFrom" defaultValue={departureFrom} /></label>
             <label className="filter-field">Departure before<input className="field-input" type="date" name="departureTo" defaultValue={departureTo} /></label>
             <label className="filter-field">Max price / kg (€)<input className="field-input" type="number" name="maxPrice" min="1" step=".5" placeholder="Any price" defaultValue={value(searchParams.maxPrice)} /></label>

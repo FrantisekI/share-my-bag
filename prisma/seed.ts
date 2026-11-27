@@ -5,12 +5,12 @@ import { quote } from "../src/lib/pricing";
 const prisma = new PrismaClient();
 
 const demoUsers = [
-  { name: "Aoife Murphy", email: "demo@sparekilo.test", residenceCountry: "IE" },
-  { name: "Mei Chen", email: "mei@sparekilo.test", residenceCountry: "IE" },
-  { name: "Kenji Sato", email: "kenji@sparekilo.test", residenceCountry: "IE" },
-  { name: "Aisha Rahman", email: "aisha@sparekilo.test", residenceCountry: "IE" },
-  { name: "Daniel Costa", email: "daniel@sparekilo.test", residenceCountry: "IE" },
-  { name: "Marta Kowalska", email: "marta@sparekilo.test", residenceCountry: "IE" },
+  { name: "Aoife Murphy", email: "demo@sharemybag.test", residenceCountry: "IE" },
+  { name: "Mei Chen", email: "mei@sharemybag.test", residenceCountry: "IE" },
+  { name: "Kenji Sato", email: "kenji@sharemybag.test", residenceCountry: "IE" },
+  { name: "Aisha Rahman", email: "aisha@sharemybag.test", residenceCountry: "IE" },
+  { name: "Daniel Costa", email: "daniel@sharemybag.test", residenceCountry: "IE" },
+  { name: "Marta Kowalska", email: "marta@sharemybag.test", residenceCountry: "IE" },
 ];
 
 const tripSpecs = [

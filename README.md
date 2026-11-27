@@ -1,6 +1,6 @@
-# SpareKilo
+# Share My Bag
 
-SpareKilo is an English-language peer-to-peer luggage-space marketplace MVP for people living in Ireland. Shoppers can find trips from the country an item comes from or post a request; travelers can share spare luggage space and offer on matching requests.
+Share My Bag is an English-language peer-to-peer luggage-space marketplace MVP for people living in Ireland. Shoppers can find trips from the country an item comes from or post a request; travelers can share spare luggage space and offer on matching requests.
 
 ## Requirements
 
@@ -23,10 +23,10 @@ Open [http://localhost:3000](http://localhost:3000). The SQLite database is `pri
 
 ### Demo login
 
-- Email: `demo@sparekilo.test`
+- Email: `demo@sharemybag.test`
 - Password: `password123`
 
-The seed creates six demo accounts (including `mei@sparekilo.test`, `kenji@sparekilo.test`, `aisha@sparekilo.test`, `daniel@sparekilo.test` and `marta@sparekilo.test`) with the same password.
+The seed creates six demo accounts (including `mei@sharemybag.test`, `kenji@sharemybag.test`, `aisha@sharemybag.test`, `daniel@sharemybag.test` and `marta@sharemybag.test`) with the same password.
 
 ## Scripts
 
@@ -57,4 +57,4 @@ Before handling real payments, replace the mock functions in `src/lib/payments.t
 
 ## Safety note
 
-Travelers must comply with applicable customs, import and airline rules, can refuse any item, and should inspect every item before packing. SpareKilo does not determine whether an item can legally travel.
+Travelers must comply with applicable customs, import and airline rules, can refuse any item, and should inspect every item before packing. Share My Bag does not determine whether an item can legally travel.

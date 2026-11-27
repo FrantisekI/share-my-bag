@@ -75,6 +75,12 @@ export async function POST(
           where: { id: booking.tripId },
           data: { remainingKg: { increment: booking.weightKg }, status: "OPEN" },
         });
+        if (booking.requestId) {
+          await tx.request.update({
+            where: { id: booking.requestId },
+            data: { status: "OPEN" },
+          });
+        }
         if (booking.status === "PAID") await refund(booking.id, booking.totalCents);
       }
       if (action === "PAY") await createCheckout(booking.id, booking.totalCents);

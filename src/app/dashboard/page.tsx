@@ -40,7 +40,7 @@ export default async function DashboardPage({
 
   return (
     <main className="page-main"><div className="container">
-      <div className="page-intro"><span className="eyebrow">Your SpareKilo</span><h1>Hello, {session.name.split(" ")[0]}</h1><p>Keep track of trips, requests and the little things on their way.</p></div>
+      <div className="page-intro"><span className="eyebrow">Your Share My Bag</span><h1>Hello, {session.name.split(" ")[0]}</h1><p>Keep track of trips, requests and the little things on their way.</p></div>
       <nav className="tab-nav" aria-label="Dashboard sections">
         {tabs.map(([key, label]) => <Link className={active === key ? "active" : ""} href={`/dashboard?tab=${key}`} key={key}>{label}</Link>)}
       </nav>

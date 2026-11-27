@@ -2,9 +2,9 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-const COOKIE_NAME = "sparekilo_session";
+const COOKIE_NAME = "share_my_bag_session";
 const secret = new TextEncoder().encode(
-  process.env.AUTH_SECRET ?? "sparekilo-local-development-secret-change-me",
+  process.env.AUTH_SECRET ?? "share-my-bag-local-development-secret-change-me",
 );
 
 export type SessionUser = {

@@ -8,7 +8,7 @@ export default async function SignupPage() {
   if (await getSession()) redirect("/dashboard");
   return (
     <main className="auth-wrap"><section className="auth-card">
-      <span className="eyebrow">Come on in</span><h1>Join SpareKilo</h1>
+      <span className="eyebrow">Come on in</span><h1>Join Share My Bag</h1>
       <p>Make room for the things you miss — or share a little extra space with someone who needs it.</p>
       <ApiForm endpoint="/api/auth/signup" redirectTo="/dashboard" submitLabel="Create your account" className="form-fields">
         <label className="form-label">Your name<input className="field-input" name="name" autoComplete="name" required maxLength={80} /></label>
