@@ -40,6 +40,11 @@ const requestSpecs = [
 ] as const;
 
 async function main() {
+  const existingUsers = await prisma.user.count();
+  if (existingUsers > 0 && process.env.SEED_FORCE !== "1") {
+    throw new Error("Refusing to seed a non-empty database. Set SEED_FORCE=1 to allow destructive seeding.");
+  }
+
   const passwordHash = await bcrypt.hash("password123", 10);
   const users = [];
   for (const user of demoUsers) {

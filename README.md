@@ -124,14 +124,19 @@ Share My Bag is an English-language peer-to-peer luggage-space marketplace MVP f
 ```bash
 nvm install 20
 nvm use 20
-npm install
 cp .env.example .env
-npx prisma migrate dev --name init
+npm install
+docker compose up -d postgres
+npx prisma migrate deploy
 npm run db:seed
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The SQLite database is `prisma/dev.db` and is created by Prisma on the first migration.
+On Windows Command Prompt, use `copy .env.example .env` instead of `cp`.
+
+Docker Compose starts a local PostgreSQL 16 database using the credentials in `.env.example`. Alternatively, install PostgreSQL 14 or newer and create a database and user matching the `DATABASE_URL` and `DIRECT_DATABASE_URL` values in `.env`.
+
+Open [http://localhost:3000](http://localhost:3000).
 
 #### Demo login
 
@@ -139,6 +144,8 @@ Open [http://localhost:3000](http://localhost:3000). The SQLite database is `pri
 - Password: `password123`
 
 The seed creates six demo accounts (including `mei@sharemybag.test`, `kenji@sharemybag.test`, `aisha@sharemybag.test`, `daniel@sharemybag.test` and `marta@sharemybag.test`) with the same password.
+
+The seed refuses to run when the database already contains users. Setting `SEED_FORCE=1` permits destructive reseeding of trips, requests, bookings and messages.
 
 ### Scripts
 
@@ -150,18 +157,28 @@ The seed creates six demo accounts (including `mei@sharemybag.test`, `kenji@shar
 | `npm run lint` | Run Next.js ESLint checks |
 | `npx tsc --noEmit` | Type-check the app |
 | `npm test` | Run Vitest unit tests |
-| `npx prisma migrate dev --name init` | Apply local SQLite schema migrations |
+| `npx prisma migrate deploy` | Apply checked-in PostgreSQL migrations |
 | `npm run db:seed` | Load demo users, trips, requests and bookings |
 
 ### Architecture notes
 
 - Next.js 14 App Router, React 18, TypeScript and Tailwind CSS.
-- Prisma with SQLite stores users, trips, requests, bookings and messages.
+- Prisma with PostgreSQL stores users, trips, requests, bookings and messages.
 - Email/password authentication uses bcryptjs and a signed `jose` JWT in an httpOnly cookie. Set a long, random `AUTH_SECRET` outside local development.
 - JSON route handlers under `src/app/api` power the account, listing, booking and message flows.
 - `src/lib/bookings.ts` owns the pure booking transition rules. Booking updates verify the actor and transition server-side and update luggage capacity inside a Prisma transaction.
 - `src/lib/pricing.ts` stores prices in integer euro cents and calculates the shopper-paid 3% service fee. The traveler receives the full subtotal.
 - `src/lib/payments.ts` is a mock escrow boundary. “Pay now (test mode)” does not collect real money; release/refund calls are simulated.
+
+### Deploying to Vercel
+
+Create a Neon PostgreSQL database and configure these environment variables in the Vercel project:
+
+- `DATABASE_URL`: the pooled Neon connection URL for application traffic.
+- `DIRECT_DATABASE_URL`: the unpooled Neon connection URL for Prisma migrations.
+- `AUTH_SECRET`: a long, random secret used to sign session cookies.
+
+Vercel uses the `vercel-build` script to generate Prisma Client, apply migrations, and build the Next.js app.
 
 ### Payments roadmap
 
