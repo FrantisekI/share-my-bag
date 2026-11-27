@@ -1,5 +1,7 @@
 You can see the website in [https://luggagelink-jet.vercel.app/](https://luggagelink-jet.vercel.app/)
 
+Try the full Share My Bag app at [https://share-my-bag.vercel.app](https://share-my-bag.vercel.app) (demo login: `demo@sharemybag.test` / `password123`).
+
 # ✈️ LuggageLink – Your Extra Space, Someone Else's Opportunity
 
 **Turn unused luggage space into value. Connect travellers. Ship smarter.**
