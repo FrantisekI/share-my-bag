@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String
+  email            String    @unique
+  passwordHash     String
+  residenceCountry String
+  createdAt        DateTime  @default(now())
+  trips            Trip[]
+  requests         Request[]
+  bookings         Booking[] @relation("ShopperBookings")
+  offers            Booking[] @relation("TravelerOffers")
+  messages         Message[]
+}
+
+model Trip {
+  id                 String    @id @default(cuid())
+  travelerId         String
+  traveler           User      @relation(fields: [travelerId], references: [id])
+  fromCountry        String
+  fromCity           String
+  toCountry          String    @default("IE")
+  toCity             String
+  flightNumber       String?
+  airline            String?
+  departureDate      DateTime
+  arrivalDate        DateTime
+  pricePerKgCents    Int
+  totalSpareKg       Float
+  remainingKg        Float
+  prohibited         String    @default("[]")
+  notes              String    @default("")
+  status             String    @default("OPEN")
+  createdAt          DateTime  @default(now())
+  bookings           Booking[]
+}
+
+model Request {
+  id                    String        @id @default(cuid())
+  shopperId             String
+  shopper               User          @relation(fields: [shopperId], references: [id])
+  title                 String
+  description           String
+  itemUrl               String?
+  category              String
+  itemCountry           String
+  deliverCountry        String        @default("IE")
+  deliverCity           String
+  estWeightKg           Float
+  maxPricePerKgCents    Int
+  neededBy              DateTime
+  status                String        @default("OPEN")
+  createdAt             DateTime      @default(now())
+  bookings              Booking[]
+}
+
+model Booking {
+  id                 String           @id @default(cuid())
+  tripId             String
+  trip               Trip             @relation(fields: [tripId], references: [id])
+  shopperId          String
+  shopper            User             @relation("ShopperBookings", fields: [shopperId], references: [id])
+  travelerId         String
+  traveler           User             @relation("TravelerOffers", fields: [travelerId], references: [id])
+  requestId          String?
+  request            Request?         @relation(fields: [requestId], references: [id])
+  itemDescription    String
+  category           String
+  weightKg           Float
+  pricePerKgCents    Int
+  subtotalCents      Int
+  serviceFeeCents    Int
+  totalCents         Int
+  status             String           @default("PENDING")
+  initiatedBy        String
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  messages           Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  bookingId String
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+}
