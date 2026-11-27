@@ -43,7 +43,7 @@ export default async function TripDetailPage({ params }: { params: { id: string 
           <h2>Book luggage space</h2>
           <p>Tell {trip.traveler.name.split(" ")[0]} what you’d like to send. They’ll review your request before you pay.</p>
           {isTraveler ? <div className="alert">This is your trip. Share the link with shoppers, or browse requests that match your route.</div> : session ? (
-            <ApiForm endpoint="/api/bookings" redirectTo={(result) => `/bookings/${(result.booking as { id: string }).id}`} submitLabel="Request this space" className="form-fields">
+            <ApiForm endpoint="/api/bookings" redirectTo="/bookings/{booking.id}" submitLabel="Request this space" className="form-fields">
               <input type="hidden" name="tripId" value={trip.id} />
               <label className="form-label full">What are you sending?<input className="field-input" name="itemDescription" placeholder="e.g. skincare from home" required /></label>
               <label className="form-label full">Category<CategorySelect defaultValue="clothing" /></label>

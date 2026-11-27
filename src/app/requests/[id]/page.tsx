@@ -45,7 +45,7 @@ export default async function RequestDetailPage({ params }: { params: { id: stri
         <aside className="form-card">
           <h2>Make an offer</h2><p>Offer to bring this item on one of your trips from {countryName(request.itemCountry)}.</p>
           {ownRequest ? <div className="alert">This is your request. Travelers will be able to send you offers.</div> : session ? trips.length ? (
-            <ApiForm endpoint="/api/bookings" redirectTo={(result) => `/bookings/${(result.booking as { id: string }).id}`} submitLabel="Send offer" className="form-fields">
+            <ApiForm endpoint="/api/bookings" redirectTo="/bookings/{booking.id}" submitLabel="Send offer" className="form-fields">
               <input type="hidden" name="requestId" value={request.id} />
               <label className="form-label full">Choose your trip<select className="field-select" name="tripId" required defaultValue=""><option value="" disabled>Select a trip</option>{trips.map((trip) => <option value={trip.id} key={trip.id}>{trip.fromCity} → {trip.toCity} · {formatDate(trip.departureDate)} · {trip.remainingKg} kg spare</option>)}</select></label>
               <label className="form-label full">Your price per kg (€)<input className="field-input" name="pricePerKg" type="number" min="1" max={request.maxPricePerKgCents / 100} step=".5" defaultValue={request.maxPricePerKgCents / 100} required /></label>

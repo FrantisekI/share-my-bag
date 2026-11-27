@@ -5,12 +5,28 @@ import { useRouter } from "next/navigation";
 
 type ApiFormProps = {
   endpoint: string;
-  redirectTo: string | ((result: Record<string, unknown>) => string);
+  redirectTo: string;
   submitLabel: string;
   children: ReactNode;
   className?: string;
   submitClassName?: string;
 };
+
+function resolveRedirectTo(template: string, result: unknown) {
+  return template.replace(/\{([^{}]+)\}/g, (_token, path: string) => {
+    let value = result;
+    for (const key of path.split(".")) {
+      if (!value || typeof value !== "object" || !(key in value)) {
+        throw new Error(`The response is missing "${path}".`);
+      }
+      value = (value as Record<string, unknown>)[key];
+    }
+    if ((typeof value !== "string" && typeof value !== "number") || String(value).length === 0) {
+      throw new Error(`The response is missing "${path}".`);
+    }
+    return encodeURIComponent(String(value));
+  });
+}
 
 export function ApiForm({
   endpoint,
@@ -47,7 +63,7 @@ export function ApiForm({
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Something went wrong.");
-      router.push(typeof redirectTo === "function" ? redirectTo(result) : redirectTo);
+      router.push(resolveRedirectTo(redirectTo, result));
       router.refresh();
     } catch (submissionError) {
       setError(submissionError instanceof Error ? submissionError.message : "Something went wrong.");
